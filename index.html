@@ -94,7 +94,20 @@ footer{padding:26px 0 40px;border-top:1px solid var(--line);color:var(--mut);fon
 footer a{color:var(--violet2)}
 .foot-links{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0}
 </style>
-</head>
+<style>
+.calc-grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:700px){.calc-grid{grid-template-columns:1fr 1fr 1.4fr}}
+.calc-grid label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14.5px;color:var(--mut)}
+.calc-grid select,.calc-grid input{padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);font-size:16px;font-weight:600;background:#fff;color:var(--ink)}
+.calc-grid input[type=range]{padding:0;accent-color:var(--orange);height:34px}
+.calc-res{display:grid;gap:10px;grid-template-columns:1fr;margin:18px 0}
+@media(min-width:700px){.calc-res{grid-template-columns:1fr 1fr 1fr}}
+.calc-res div{background:#f6f3ff;border-radius:14px;padding:14px 16px}
+.calc-res div.net{background:#fff3e8}
+.calc-res span{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+.calc-res b{font-size:24px;color:var(--violet2)}
+.calc-res div.net b{color:#c2570a}
+</style></head>
 <body>
 
 <header>
@@ -217,6 +230,39 @@ footer a{color:var(--violet2)}
     </div>
   </div>
 </section>
+<section id="calc">
+  <div class="wrap">
+    <h2>Сколько можно заработать</h2>
+    <p class="sub">Выберите роль и график — калькулятор покажет доход за месяц. Ставки ориентировочные, по Москве и МО, 2026.</p>
+    <div class="panel light">
+      <div class="calc-grid">
+        <label>Роль
+          <select id="cRole">
+            <option value="5500">Повар</option>
+            <option value="4000">Помощник повара</option>
+            <option value="5770">Официант</option>
+            <option value="4200">Бариста</option>
+            <option value="5000">Бармен</option>
+            <option value="3500">Раннер</option>
+            <option value="3000">Мойщик посуды</option>
+          </select>
+        </label>
+        <label>Ставка за смену, ₽
+          <input id="cRate" type="number" min="500" step="100" value="5500">
+        </label>
+        <label>Смен в неделю: <b id="cShiftsVal">3</b>
+          <input id="cShifts" type="range" min="1" max="7" value="3">
+        </label>
+      </div>
+      <div class="calc-res">
+        <div><span>За месяц (~18 смен)</span><b id="cGross">99 000 ₽</b></div>
+        <div><span>Налог НПД 6%</span><b id="cTax">− 5 940 ₽</b></div>
+        <div class="net"><span>На руки</span><b id="cNet">93 060 ₽</b></div>
+      </div>
+      <a class="btn btn-violet" href="https://smeny-horeca.ru/">Начать зарабатывать</a>
+    </div>
+  </div>
+</section>
 <section id="faq" style="padding-top:0">
   <div class="wrap">
     <h2>Частые вопросы</h2>
@@ -253,5 +299,22 @@ footer a{color:var(--violet2)}
     Владелец площадки: Буниц Денис Владимирович (самозанятый, НПД), ИНН 502913634565 · Московская область · <a href="mailto:denbunits@yandex.ru">denbunits@yandex.ru</a> · <a href="tel:+79775915556">+7 977 591-55-56</a>
   </div>
 </footer>
-</body>
+<script>
+(function(){
+  var rate=document.getElementById('cRate'), role=document.getElementById('cRole'),
+      sh=document.getElementById('cShifts'), shv=document.getElementById('cShiftsVal'),
+      g=document.getElementById('cGross'), tx=document.getElementById('cTax'), nt=document.getElementById('cNet');
+  function fmt(n){ return n.toLocaleString('ru-RU')+' ₽'; }
+  function calc(){
+    var r=parseInt(rate.value||'0',10), s=parseInt(sh.value||'1',10);
+    shv.textContent=s;
+    var per=r*s, month=Math.round(per*4.33), tax=Math.round(month*0.06);
+    g.textContent=fmt(month); tx.textContent='− '+fmt(tax); nt.textContent=fmt(month-tax);
+  }
+  role.addEventListener('change',function(){ rate.value=role.value; calc(); });
+  rate.addEventListener('input',calc);
+  sh.addEventListener('input',calc);
+  calc();
+})();
+</script></body>
 </html>
