@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Смены HoReCa — разовые смены в кафе, ресторанах и отелях</title>
+<meta name="description" content="Разовые смены в HoReCa: повара, официанты, бармены, баристы и раннеры для кафе, ресторанов и отелей. Москва и Московская область. Регистрация за минуту.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236c4cf1'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23ff8a3d'%3EС%3C/text%3E%3C/svg%3E">
+<style>
+:root{--violet:#6c4cf1;--violet2:#5436d6;--orange:#ff7a1a;--orange2:#ffa14a;--ink:#1d1733;--mut:#6b6485;--bg:#f7f5ff;--card:#fff;--line:#e8e3fb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 18px}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:14px 22px;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;transition:transform .15s ease, box-shadow .15s ease}
+.btn:active{transform:translateY(1px)}
+.btn-orange{background:linear-gradient(135deg,var(--orange),var(--orange2));color:#2a1600;box-shadow:0 10px 22px rgba(255,122,26,.35)}
+.btn-orange:hover{box-shadow:0 14px 28px rgba(255,122,26,.45)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.45)}
+.btn-ghost:hover{background:rgba(255,255,255,.2)}
+.btn-violet{background:linear-gradient(135deg,var(--violet),var(--violet2));color:#fff;box-shadow:0 10px 22px rgba(108,76,241,.3)}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:14px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none}
+.logo i{display:inline-flex;width:36px;height:36px;border-radius:10px;background:var(--violet);color:var(--orange);align-items:center;justify-content:center;font-style:normal;font-size:20px}
+.nav{display:none;gap:22px;font-size:15px;font-weight:600}
+.nav a{text-decoration:none;color:var(--ink);opacity:.8}
+.nav a:hover{opacity:1;color:var(--violet)}
+.hdr .btn{padding:10px 16px;font-size:14px}
+@media(min-width:900px){.nav{display:flex}}
+.hero{background:radial-gradient(900px 500px at 85% 10%, #8a6bff 0%, transparent 60%),linear-gradient(160deg,var(--violet) 0%,var(--violet2) 100%);color:#fff;padding:52px 0 40px;overflow:hidden}
+.hero-grid{display:grid;gap:26px;align-items:center}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.15fr .85fr;padding:24px 0 8px}}
+.kicker{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}
+.hero h1{font-size:34px;line-height:1.12;margin:18px 0 14px;letter-spacing:-.01em}
+@media(min-width:900px){.hero h1{font-size:50px}}
+.hero h1 em{font-style:normal;color:var(--orange2)}
+.hero p{font-size:17px;opacity:.92;margin:0 0 22px;max-width:560px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero-nums{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600}
+.chip b{color:var(--orange2);font-size:18px;display:block;line-height:1.1}
+.hero-card{background:#fff;color:var(--ink);border-radius:22px;padding:20px;box-shadow:0 24px 60px rgba(20,10,60,.35)}
+.hc-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.hc-row:last-child{border-bottom:0}
+.hc-row b{font-size:16px}
+.hc-tag{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:#efeaff;color:var(--violet)}
+.hc-tag.o{background:#fff0e2;color:#b4500a}
+section{padding:54px 0}
+h2{font-size:28px;line-height:1.18;margin:0 0 10px;letter-spacing:-.01em}
+@media(min-width:900px){h2{font-size:38px}}
+.sub{color:var(--mut);font-size:17px;margin:0 0 28px;max-width:680px}
+.grid4{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:640px){.grid4{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.grid4{grid-template-columns:repeat(4,1fr)}}
+.fcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.fcard .ico{width:46px;height:46px;border-radius:12px;background:#efeaff;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:12px}
+.fcard b{display:block;font-size:17px;margin-bottom:6px}
+.fcard span{color:var(--mut);font-size:14.5px}
+.roles{display:flex;flex-wrap:wrap;gap:10px}
+.role{background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:600;font-size:14.5px}
+.role i{font-style:normal;margin-right:6px}
+.split{display:grid;gap:18px}
+@media(min-width:900px){.split{grid-template-columns:1fr 1fr}}
+.panel{border-radius:22px;padding:26px 24px}
+.panel.violet{background:linear-gradient(150deg,var(--violet),var(--violet2));color:#fff}
+.panel.light{background:#fff;border:1px solid var(--line)}
+.panel h3{font-size:22px;margin:0 0 12px}
+.panel ul{margin:0 0 20px;padding:0;list-style:none}
+.panel li{padding:8px 0 8px 30px;position:relative;font-size:15.5px}
+.panel li::before{content:"";position:absolute;left:0;top:13px;width:16px;height:16px;border-radius:50%;background:var(--orange);box-shadow:inset 0 0 0 4px rgba(255,255,255,.55)}
+.panel.light li::before{box-shadow:none;background:var(--violet)}
+.stats{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media(min-width:900px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+.stat b{display:block;font-size:32px;line-height:1;color:var(--violet);letter-spacing:-.02em}
+.stat span{display:block;margin-top:8px;color:var(--mut);font-size:14px}
+.steps{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:700px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.step em{display:inline-flex;width:34px;height:34px;border-radius:10px;background:var(--orange);color:#2a1600;font-style:normal;font-weight:800;align-items:center;justify-content:center;margin-bottom:10px}
+.step b{display:block;margin-bottom:4px}
+.step span{color:var(--mut);font-size:14px}
+.partners{display:flex;flex-wrap:wrap;gap:12px}
+.partner{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 18px;font-weight:700;color:var(--violet2)}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+details p{margin:10px 0 0;color:var(--mut);font-size:15px}
+.cta{background:linear-gradient(150deg,var(--violet),var(--violet2));border-radius:24px;padding:34px 26px;color:#fff;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.cta h2{margin:0 0 6px;color:#fff}
+.cta p{margin:0;opacity:.9}
+footer{padding:26px 0 40px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+footer a{color:var(--violet2)}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hdr">
+    <a class="logo" href="#top"><i>С</i>Смены HoReCa</a>
+    <nav class="nav">
+      <a href="#how">Как работает</a>
+      <a href="#roles">Кого ищем</a>
+      <a href="#business">Заведениям</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <a class="btn btn-violet" href="https://smeny-horeca.ru/">Войти</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker">Москва и Московская область · HoReCa</span>
+      <h1>Разовые смены в кафе, ресторанах и отелях — <em>сегодня или завтра</em></h1>
+      <p>Повара, официанты, бармены, баристы, раннеры и мойщики посуды. Одна площадка для тех, кому нужна смена, и для тех, кому нужен человек на смену.</p>
+      <div class="hero-cta">
+        <a class="btn btn-orange" href="https://smeny-horeca.ru/">Я ищу смену →</a>
+        <a class="btn btn-ghost" href="https://smeny-horeca.ru/">Нужен персонал</a>
+      </div>
+      <div class="hero-nums">
+        <div class="chip"><b>3–6 тыс. ₽</b>за смену</div>
+        <div class="chip"><b>1 минута</b>регистрация</div>
+        <div class="chip"><b>15%</b>комиссия заведений</div>
+      </div>
+    </div>
+    <div class="hero-card" aria-hidden="true">
+      <div class="hc-row"><b>Повар · горячий цех</b><span class="hc-tag">5 500 ₽</span></div>
+      <div class="hc-row"><b>Официант · банкет</b><span class="hc-tag">5 770 ₽</span></div>
+      <div class="hc-row"><b>Бариста · утро</b><span class="hc-tag o">4 200 ₽</span></div>
+      <div class="hc-row"><b>Раннер · вечер</b><span class="hc-tag">3 500 ₽</span></div>
+      <div class="hc-row"><b>Мойщик посуды</b><span class="hc-tag o">3 000 ₽</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Смена рядом с домом — без собеседований и бумаг</h2>
+    <p class="sub">Всё видно в карточке задания: роль, дата, время, адрес, оплата и требования.</p>
+    <div class="grid4">
+      <div class="fcard"><div class="ico">🕒</div><b>Всё понятно заранее</b><span>Ставка, время, адрес и требования — до отклика.</span></div>
+      <div class="fcard"><div class="ico">📍</div><b>Рядом с домом</b><span>Фильтр по радиусу: 3, 5 или 10 км от вас.</span></div>
+      <div class="fcard"><div class="ico">⚡</div><b>Без собеседований</b><span>Регистрация по телефону за минуту и отклик в один клик.</span></div>
+      <div class="fcard"><div class="ico">💬</div><b>Есть к кому обратиться</b><span>Поддержка площадки и уведомления о статусе смены.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="roles" style="padding-top:0">
+  <div class="wrap">
+    <h2>Кого ищем</h2>
+    <p class="sub">Профильные роли общепита — Москва и Московская область.</p>
+    <div class="roles">
+      <span class="role"><i>🔪</i>Повар</span>
+      <span class="role"><i>🥄</i>Помощник повара</span>
+      <span class="role"><i>☕</i>Бариста</span>
+      <span class="role"><i>🍸</i>Бармен</span>
+      <span class="role"><i>🍽️</i>Официант</span>
+      <span class="role"><i>🏃</i>Раннер</span>
+      <span class="role"><i>🧽</i>Мойщик посуды</span>
+    </div>
+  </div>
+</section>
+
+<section id="business" style="padding-top:0">
+  <div class="wrap split">
+    <div class="panel violet">
+      <h3>Заведениям</h3>
+      <ul>
+        <li>Закрыть смену сегодня-завтра: повар, официант, бармен, раннер.</li>
+        <li>Без найма в штат и без кадровых агентств.</li>
+        <li>Комиссия 15% — только за состоявшуюся смену.</li>
+        <li>Исполнители со статусом самозанятого и отметкой о медкнижке.</li>
+      </ul>
+      <a class="btn btn-orange" href="https://smeny-horeca.ru/">Опубликовать смену</a>
+    </div>
+    <div class="panel light">
+      <h3>Исполнителям</h3>
+      <ul>
+        <li>Выбирайте смены в своём районе — радиус до 10 км.</li>
+        <li>Оплата напрямую от заведения, чек самозанятого — в «Мой налог».</li>
+        <li>Откликайтесь в один клик — заведение подтверждает смену.</li>
+        <li>Гибкий график: одна смена или несколько в неделю.</li>
+      </ul>
+      <a class="btn btn-violet" href="https://smeny-horeca.ru/">Найти смену</a>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b>≈4 400 ₽</b><span>средняя оплата смены в общепите, 2026</span></div>
+      <div class="stat"><b>+58%</b><span>рост спроса на подработку в общепите год к году</span></div>
+      <div class="stat"><b>7</b><span>ролей: от повара до мойщика посуды</span></div>
+      <div class="stat"><b>15%</b><span>комиссия площадки — платит только заведение</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="how" style="padding-top:0">
+  <div class="wrap">
+    <h2>Как работает</h2>
+    <p class="sub">Четыре шага от публикации до смены.</p>
+    <div class="steps">
+      <div class="step"><em>1</em><b>Регистрация</b><span>По номеру телефона — за минуту.</span></div>
+      <div class="step"><em>2</em><b>Задание</b><span>Заведение публикует смену: роль, дата, адрес, ставка.</span></div>
+      <div class="step"><em>3</em><b>Отклик</b><span>Исполнитель откликается, заведение подтверждает.</span></div>
+      <div class="step"><em>4</em><b>Смена</b><span>Стороны получают контакты друг друга и договариваются.</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Локации и партнёры</h2>
+    <p class="sub">Площадка стартовала в Пушкинском округе Московской области и работает по Москве и МО.</p>
+    <div class="partners">
+      <span class="partner">Парк-отель «Софрино»</span>
+      <span class="partner">Парк-отель «Николо Поле»</span>
+      <span class="partner">Lecco Art Hotel</span>
+      <span class="partner">Ресторан «Бобры и Белки»</span>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <h2>Частые вопросы</h2>
+    <details><summary>Нужна ли медкнижка?</summary><p>Да, для работы в общепите. В профиле вы отмечаете наличие медкнижки и срок действия; оригинал проверяет заведение. Сканы не загружаются — площадка их не хранит.</p></details>
+    <details><summary>Нужен ли статус самозанятого?</summary><p>Да, для получения оплаты по смене нужен статус самозанятого (НПД) и чек в «Мой налог». Это занимает несколько минут в приложении «Мой налог».</p></details>
+    <details><summary>Сколько стоит площадка?</summary><p>Регистрация и отклики — бесплатно. Заведение платит комиссию 15% от ставки смены отдельным платежом. Исполнитель получает оплату напрямую от заведения.</p></details>
+    <details><summary>Как быстро можно выйти на смену?</summary><p>Регистрация по коду из SMS занимает минуту; откликнуться можно на смену «сегодня-завтра» — если заведение подтвердит отклик.</p></details>
+    <details><summary>Это официальное трудоустройство?</summary><p>Нет: площадка — информационный сервис, она не является работодателем. Договор разового задания заключается напрямую между заведением и исполнителем.</p></details>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <h2>Готовы начать?</h2>
+        <p>Регистрация занимает минуту — по номеру телефона.</p>
+      </div>
+      <a class="btn btn-orange" href="https://smeny-horeca.ru/">Перейти на площадку →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="https://smeny-horeca.ru/legal">Документы</a>
+      <a href="https://smeny-horeca.ru/privacy">Политика ПД</a>
+      <a href="https://smeny-horeca.ru/terms">Условия</a>
+      <a href="https://smeny-horeca.ru/offer">Оферта</a>
+      <a href="https://smeny-horeca.ru/executor-agreement">Соглашение исполнителя</a>
+      <a href="https://smeny-horeca.ru/rules">Правила</a>
+    </div>
+    Владелец площадки: Буниц Денис Владимирович (самозанятый, НПД), ИНН 502913634565 · Московская область · <a href="mailto:denbunits@yandex.ru">denbunits@yandex.ru</a> · <a href="tel:+79775915556">+7 977 591-55-56</a>
+  </div>
+</footer>
+</body>
+</html>
