@@ -145,6 +145,7 @@ footer a{color:var(--violet2)}
       <div class="hc-row"><b>Бариста · утро</b><span class="hc-tag o">4 200 ₽</span></div>
       <div class="hc-row"><b>Раннер · вечер</b><span class="hc-tag">3 500 ₽</span></div>
       <div class="hc-row"><b>Мойщик посуды</b><span class="hc-tag o">3 000 ₽</span></div>
+      <div class="hc-note">Примеры ставок — ориентировочные. Ставку за смену назначает заказчик.</div>
     </div>
   </div>
 </section>
@@ -254,7 +255,7 @@ footer a{color:var(--violet2)}
           <input id="cShifts" type="range" min="1" max="7" value="3">
         </label>
       </div>
-      <div class="calc-res">
+      <div class="notice"><b>⚠️ Важно:</b> все цифры на этой странице — <b>пример для ориентира</b>. Ставку за конкретный выход <b>назначает Заказчик</b> при публикации задания, а Исполнитель сам решает — <b>соглашаться на неё или нет</b>. Оплата производится напрямую между Заказчиком и Исполнителем.</div><div class="calc-res">
         <div><span>За месяц (~18 смен)</span><b id="cGross">99 000 ₽</b></div>
         <div><span>Налог НПД 6%</span><b id="cTax">− 5 940 ₽</b></div>
         <div class="net"><span>На руки</span><b id="cNet">93 060 ₽</b></div>
@@ -299,7 +300,8 @@ footer a{color:var(--violet2)}
     Владелец площадки: Буниц Денис Владимирович (самозанятый, НПД), ИНН 502913634565 · Московская область · <a href="mailto:denbunits@yandex.ru">denbunits@yandex.ru</a> · <a href="tel:+79775915556">+7 977 591-55-56</a>
   </div>
 </footer>
-<script>
+.notice{margin:14px 0 18px;padding:14px 16px;border-radius:14px;background:#fff8e6;border:2px solid var(--orange);font-size:14.5px;line-height:1.5}
+.hc-note{margin-top:10px;font-size:12px;color:var(--mut);text-align:center}<script>
 (function(){
   var rate=document.getElementById('cRate'), role=document.getElementById('cRole'),
       sh=document.getElementById('cShifts'), shv=document.getElementById('cShiftsVal'),
